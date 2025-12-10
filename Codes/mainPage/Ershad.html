@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="./uniStyle.css">
+    <link rel="shortcut icon" href="../../Img/faveIcon.svg" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="google_translate_element" style="display:none;"></div>
+    <div class="container">
+        <div class="sidebar">
+            <div class="Logo">
+                <a href="./Ershad.html">
+                    <img src="../../Img/Logo.svg" alt="">
+                </a>
+            </div>
+            <div class="sidebar-menue">
+                <ul>
+                    <li>
+
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-dashboard-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-book-shelf-fill"></i>
+                            <span>Course</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-graduation-cap-fill"></i>
+                            <span>Students</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-information-2-fill"></i>
+                            <span>Games</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="ri-code-s-slash-fill"></i>
+                            <span onclick="SettingPopop()">Setting</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="logOut">
+                    <a href="#">
+                        <i class="ri-logout-circle-line"></i>
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard">
+            <header class="navbar">
+                <div class="SearchBar">
+                    <input type="search" name="search" id="Search" placeholder="search">
+                </div>
+                <div class="navboxes">
+                    <button class="navButton"><i class="ri-chat-ai-line iconNav"></i></button>
+                    <button class="navButton" onclick="showAlarm()"><i
+                            class="ri-notification-3-line iconNav"></i></button>
+                    <label class="darkOrLight">
+                        <input checked="checked" type="checkbox" onclick="toggleDarkMode()"><i
+                            class="ri-moon-clear-fill iconNav moon"></i>
+                        <i class="ri-sun-line sun iconNav"></i></button>
+                    </label>
+                </div>
+            </header>
+            <section class="welcomHead">
+                <div class="leftWelcom">
+                    <span class="Time"></span>
+                    <div class="leftWlcomText">
+                        <h2>Welcome back, professor</h2>
+                        <p>Hold on — you’re closer than you think.</p>
+                    </div>
+                </div>
+                <div class="rightWelcom">
+                    <img src="../../Img/header.svg" alt="Header">
+                </div>
+            </section>
+            <div class="information-section">
+                <div class="main">
+                    <div class="info-squares">
+                        <div class="student-info">
+                            <h2 class="box-title">Student</h2>
+                            <div class="add-remove-button">
+                                <button onclick="addUser()">Add
+                                    Student</button>
+                                <button onclick="rmUser()">Delete Student</button>
+
+                            </div>
+                        </div>
+                        <div class="course-info">
+                            <h2 class="box-title">Course</h2>
+                            <div class="add-button">
+                                <button onclick="addLesson()">Add
+                                    Course</button>
+                                <button onclick="rmLesson()">Delet Course</button>
+                            </div>
+                        </div>
+                        <div class=" showResults">
+                            <div class="resaultBox">
+                                <div class="showres">
+                                    <h2>All Students</h2>
+                                    <button class="showInfo" onclick="displayStudents()">Display</button>
+                                </div>
+                                <pre id="output"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div id="chartContainer">
+                <div class="studentChart card">
+                    <canvas id="pieChartStudent" class="chart-canvas"></canvas>
+                    <div class="studentChartInfo value">
+                        <p class="courseChartInfo title">Students</p>
+                        <p class="studentList"></p>
+                    </div>
+                </div>
+
+                <div class="courseChart card">
+                    <canvas id="pieChartCourse" class="chart-canvas"></canvas>
+                    <div class="courseChartInfo value">
+                        <p class="courseChartInfo title">Courses</p>
+                        <p class="courseList"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="addAlarm">
+        <button class="close" onclick="closPopOP()"></button>
+        <h3>Deleted Students</h3>
+        <ul id="deletedList"></ul>
+    </div>
+    <div id="addStudent">
+        <button class="close" onclick="closPopOP()"></button>
+        <h3>Add New Item</h3>
+
+        <label for="studentId">ID</label>
+        <input id="studentId" type="text" placeholder="e.g. 123" />
+
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text" placeholder="e.g. John Doe" />
+
+        <button class="addBtn" onclick="addStudent()">Add</button>
+    </div>
+
+    <div id="addCourse">
+        <button class="close" onclick="closPopOP()"></button>
+        <h3>Add New Item</h3>
+
+        <label for="courseStudentId">ID</label>
+        <input id="courseStudentId" type="text" placeholder="e.g. 123" />
+
+        <label for="courseName">Course Name</label>
+        <input id="courseName" type="text" placeholder="e.g. Data Structure" />
+
+        <button class="addBtn" onclick="addCourse()">Add</button>
+    </div>
+
+    <div id="rmStudent">
+        <button class="close" onclick="closPopOP()"></button>
+        <h3>Delete Item</h3>
+
+        <label for="removeStudentId">ID</label>
+        <input id="removeStudentId" type="text" placeholder="e.g. 123" />
+
+        <label for="removeStudentName">Student Name</label>
+        <input id="removeStudentName" type="text" placeholder="e.g. John Doe" />
+
+        <button class="addBtn" onclick="removeStudent()">Delete Student</button>
+    </div>
+
+    <div id="rmCourse">
+        <button class="close" onclick="closPopOP()"></button>
+        <h3>Delete Item</h3>
+
+        <label for="removeCourseId">ID</label>
+        <input id="removeCourseId" type="text" placeholder="e.g. 123" />
+
+        <label for="removeCourseName">Course Name</label>
+        <input id="removeCourseName" type="text" placeholder="e.g. Data Structure" />
+
+        <button class="addBtn" onclick="removeCourse()">Delete Course</button>
+    </div>
+    <div id="settings-container" class="settings-container">
+
+        <div class="settings-content">
+            <div id="general" class="tab-content active">
+                <h2>General Settings</h2>
+                <div>
+                    <p>Choose Language</p>
+                    <hr>
+                    <select class="form-select" id="languages" name="languages"
+                        onchange="document.cookie='googtrans=/en/' + this.value + ';path=/'; location.reload();">
+                        <option value="zh">Chinese - 中文</option>
+                        <option value="es">Spanish - español</option>
+                        <option value="en">English</option>
+                        <option value="hi">Hindi - हिन्दी</option>
+                        <option value="fa">Persian - فارسی</option>
+                        <option value="ar">Arabic - العربية</option>
+                        <option value="pt">Portuguese - português</option>
+                        <option value="bn">Bengali - বাংলা</option>
+                        <option value="ru">Russian - русский</option>
+                        <option value="ja">Japanese - 日本語</option>
+                        <option value="pa">Punjabi - ਪੰਜਾਬੀ</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dateFormat">Date format:</label>
+                    <select id="dateFormat">
+                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                        <option value="YYYY/MM/DD">YYYY/MM/DD</option>
+                    </select>
+
+                    <label for="timeFormat">Time format:</label>
+                    <select id="timeFormat">
+                        <option value="24">24-hour</option>
+                        <option value="12">12-hour</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="appearance" class="tab-content">
+
+                <h2>Appearance</h2>
+                <div>
+                    <p>choose theme</p>
+                    <div class="theme--Squares">
+                        <div class="radio-group">
+                            <div class="Square lightOdarkbox">
+                                <input class="radio-input" name="radio-group" id="radio4" type="radio">
+                                <label onclick="toggleDarkMode()" class="radio-label" for="radio4">
+                                    <span class="radio-inner-circle"></span>
+                                    Light/Dark
+                                </label>
+                            </div>
+                            <div class="Square Colorfulbox">
+                                <input class="radio-input" name="radio-group" id="radio1" type="radio">
+                                <label class="radio-label" for="radio1">
+                                    <span class="radio-inner-circle"></span>
+                                    Colorful Theme
+                                    <p>Default site theme with various colors</p>
+                                </label>
+                            </div>
+                            <div class="Square blurebox">
+                                <input class="radio-input" name="radio-group" id="radio2" type="radio">
+                                <label onclick="glassyMode()" class="radio-label" for="radio2">
+                                    <span class="radio-inner-circle"></span>
+                                    Glassmorphism
+                                    <p>Transparent theme with glass-like</p>
+                                </label>
+                            </div>
+                            <div class="Square icebox">
+                                <input class="radio-input" name="radio-group" id="radio3" type="radio">
+                                <label class="radio-label" for="radio3">
+                                    <span class="radio-inner-circle"></span>
+                                    Icy
+                                    <p>White cracked theme with an icy appearance</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="notifications" class="tab-content">
+
+                <h2>Notifications</h2>
+                <p>Notifications content…</p>
+            </div>
+
+            <div id="privacy" class="tab-content">
+
+                <div class="privacy-info">
+                    <h2>FLUXORA</h2>
+                <p>A student and course management dashboard that centralizes adding, editing, and removing students,
+                    courses, and enrollments for fast and organized academic administration.</p>
+                </div>
+                <p>Communication Links</p>
+                <hr>
+                <div class="connection-boxes">
+                    <div class="connect-box">
+                        <a href="">
+                            <i class="ri-github-fill"></i>
+                            <p>GitHub</p>
+                            <p>View Source Code
+                        </a>
+                        </a>
+                    </div>
+                    <div class="connect-box">
+                        <a href="../infoPage/Info.html">
+                            <i class="ri-error-warning-fill"></i>
+                            <p>Feedback</p>
+                            <p>suggestions and criticisms</p>
+                        </a>
+                    </div>
+                    <div class="connect-box">
+                        <a href="">
+                            <i class="ri-global-fill"></i>
+                            <p>Portfolio</p>
+                            <p>See my projects</p>
+                        </a>
+                    </div>
+                    <div class="connect-box">
+                        <a href="">
+                            <i class="ri-file-paper-2-fill"></i>
+                            <p>Resume</p>
+                            <p>Download CV</p>
+
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-sidebar">
+            <button class="close" onclick="closPopOP()"></button>
+            <button data-tab="general" class="tab-btn active"><i class="ri-settings-5-line"></i>General</button>
+            <button data-tab="appearance" class="tab-btn"><i class="ri-palette-line"></i>Appearance</button>
+            <button data-tab="notifications" class="tab-btn">Notifications</button>
+            <button data-tab="privacy" class="tab-btn"><i class="ri-error-warning-line"></i>Privacy</button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./Manager.js"></script>
+
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                {
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,fa,es,ar,ru,zh,ja,pt,hi,bn,pa',
+                    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                },
+                'google_translate_element'
+            );
+        }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+</body>
+
+</html>
