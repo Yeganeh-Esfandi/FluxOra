@@ -56,7 +56,7 @@
                     </li>
                 </ul>
                 <div class="logOut">
-                    <a href="#">
+                    <a href="../signPage/sign.html">
                         <i class="ri-logout-circle-line"></i>
                         <span>Log out</span>
                     </a>
@@ -66,16 +66,20 @@
         <div class="dashboard">
             <header class="navbar">
                 <div class="SearchBar">
-                    <input type="search" name="search" id="Search" placeholder="search">
+                    <input type="search" name="search" id="searchstudentId" placeholder="Student ID">
+                    <button onclick="findStudentById()">Find by ID</button>
+
+                    <input id="searchcourseName" placeholder="Course name">
+                    <button onclick="findStudentsByCourse()">Find by Course</button>
+
                 </div>
                 <div class="navboxes">
                     <button class="navButton"><i class="ri-chat-ai-line iconNav"></i></button>
                     <button class="navButton" onclick="showAlarm()"><i
-                            class="ri-notification-3-line iconNav"></i></button>
+        class="ri-notification-3-line iconNav"></i></button>
                     <label class="darkOrLight">
-                        <input checked="checked" type="checkbox" onclick="toggleDarkMode()"><i
-                            class="ri-moon-clear-fill iconNav moon"></i>
-                        <i class="ri-sun-line sun iconNav"></i></button>
+                        <input type="search" name="search" checked="checked" type="checkbox" onclick="toggleDarkMode()"><i
+                            class="ri-moon-clear-fill iconNav moon"></i>                        <i class="ri-sun-line sun iconNav"></i>
                     </label>
                 </div>
             </header>
@@ -203,7 +207,35 @@
     <div id="settings-container" class="settings-container">
 
         <div class="settings-content">
-            <div id="general" class="tab-content active">
+            <div id="profile" class="tab-content active">
+                <h2>Hi</h2>
+                <p>Welcome <span id="username"></span>.</p>
+                <div class="profileSettingDiv">
+                    <div class="profileInfo">
+                        <img src="" alt="" class="userProfile">
+                        <p class="userFullname"></p>
+                    </div>
+                    <div class="userInputs">
+                        <div class="nameInput">
+                            <p>Name:</p>
+                            <input class="userInput" type="text" placeholder="">
+                        </div>
+                        <div class="emailInput">
+                            <p>Email:</p>
+                            <input class="userInput" type="email" placeholder="">
+                        </div>
+                        <div class="phoneInput">
+                            <p>Phone:</p>
+                            <input class="userInput" type="number" placeholder="">
+                        </div>
+                        <div class="passInput">
+                            <p>Password:</p>
+                            <input class="userInput" type="password" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="general" class="tab-content ">
                 <h2>General Settings</h2>
                 <div>
                     <p>Choose Language</p>
@@ -247,82 +279,116 @@
                     <p>choose theme</p>
                     <div class="theme--Squares">
                         <div class="radio-group">
-                            <div class="Square lightOdarkbox">
+                            <div class="box lightOdarkbox">
                                 <input class="radio-input" name="radio-group" id="radio4" type="radio">
                                 <label onclick="toggleDarkMode()" class="radio-label" for="radio4">
                                     <span class="radio-inner-circle"></span>
                                     Light/Dark
                                 </label>
                             </div>
-                            <div class="Square Colorfulbox">
+                            <div class="box Colorfulbox">
                                 <input class="radio-input" name="radio-group" id="radio1" type="radio">
-                                <label class="radio-label" for="radio1">
+                                <label onclick="colorFullMode()" class="radio-label" for="radio1">
                                     <span class="radio-inner-circle"></span>
-                                    Colorful Theme
+                                    Colorful
                                     <p>Default site theme with various colors</p>
                                 </label>
                             </div>
-                            <div class="Square blurebox">
+                            <div class="box blurebox">
                                 <input class="radio-input" name="radio-group" id="radio2" type="radio">
                                 <label onclick="glassyMode()" class="radio-label" for="radio2">
                                     <span class="radio-inner-circle"></span>
-                                    Glassmorphism
+                                    Glassy
                                     <p>Transparent theme with glass-like</p>
                                 </label>
                             </div>
-                            <div class="Square icebox">
+                            <div class="box icebox">
                                 <input class="radio-input" name="radio-group" id="radio3" type="radio">
-                                <label class="radio-label" for="radio3">
+                                <label onclick="icyMode()" class="radio-label" for="radio3">
                                     <span class="radio-inner-circle"></span>
                                     Icy
                                     <p>White cracked theme with an icy appearance</p>
                                 </label>
                             </div>
                         </div>
+                        <div class="colorful-Item">
+                            <nav class="blocks">
+                                <a href="#" class="block" style="--bg: var(--gradient-1);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-2);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-3);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-4);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-5);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-6);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-7);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-8);">
+                                    <div class="block__item"></div>
+                                </a>
+                                <a href="#" class="block" style="--bg: var(--gradient-9);">
+                                    <div class="block__item"></div>
+                                </a>
+                            </nav>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div id="notifications" class="tab-content">
+            <div id="info" class="tab-content">
 
-                <h2>Notifications</h2>
-                <p>Notifications content…</p>
+                <h2>Info</h2>
+                <div>
+                    <a href="../infoPage/Info.html"></a>
+                </div>
             </div>
 
             <div id="privacy" class="tab-content">
 
                 <div class="privacy-info">
                     <h2>FLUXORA</h2>
-                <p>A student and course management dashboard that centralizes adding, editing, and removing students,
-                    courses, and enrollments for fast and organized academic administration.</p>
+                    <p>A student and course management dashboard that centralizes adding, editing, and removing
+                        students,
+                        courses, and enrollments for fast and organized academic administration.</p>
                 </div>
                 <p>Communication Links</p>
                 <hr>
                 <div class="connection-boxes">
-                    <div class="connect-box">
-                        <a href="">
+                    <div class="connect-box box">
+                        <a href="https://github.com/Yeganeh-Esfandi/FluxOra.git">
                             <i class="ri-github-fill"></i>
                             <p>GitHub</p>
                             <p>View Source Code
                         </a>
                         </a>
                     </div>
-                    <div class="connect-box">
+                    <div class="connect-box box">
                         <a href="../infoPage/Info.html">
                             <i class="ri-error-warning-fill"></i>
                             <p>Feedback</p>
                             <p>suggestions and criticisms</p>
                         </a>
                     </div>
-                    <div class="connect-box">
-                        <a href="">
+                    <div class="connect-box box">
+                        <a href="#">
                             <i class="ri-global-fill"></i>
                             <p>Portfolio</p>
                             <p>See my projects</p>
                         </a>
                     </div>
-                    <div class="connect-box">
-                        <a href="">
+                    <div class="connect-box box">
+                        <a href="#">
                             <i class="ri-file-paper-2-fill"></i>
                             <p>Resume</p>
                             <p>Download CV</p>
@@ -335,9 +401,11 @@
 
         <div class="settings-sidebar">
             <button class="close" onclick="closPopOP()"></button>
-            <button data-tab="general" class="tab-btn active"><i class="ri-settings-5-line"></i>General</button>
+            <button data-tab="profile" class="tab-btn active"><i class="ri-account-pin-box-fill">Account &
+                    Profile</i></button>
+            <button data-tab="general" class="tab-btn"><i class="ri-settings-5-line"></i>General</button>
             <button data-tab="appearance" class="tab-btn"><i class="ri-palette-line"></i>Appearance</button>
-            <button data-tab="notifications" class="tab-btn">Notifications</button>
+            <button data-tab="notifications" class="tab-btn"><i class="ri-file-edit-line"></i>Storage</button>
             <button data-tab="privacy" class="tab-btn"><i class="ri-error-warning-line"></i>Privacy</button>
         </div>
 
@@ -346,6 +414,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="./Manager.js"></script>
 
+    <script type="module" src="./loginInfo.js"></script>
     <script>
         function googleTranslateElementInit() {
             new google.translate.TranslateElement(

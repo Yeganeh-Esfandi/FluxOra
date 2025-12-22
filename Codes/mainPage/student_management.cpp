@@ -12,7 +12,6 @@ using namespace std;
 #define JSON_PATH "/usr/lib/cgi-bin/students.json"
 #define DELETED_JSON_PATH "/usr/lib/cgi-bin/Delete-student.json"
 
-// URL Decode
 string urlDecode(const string &src)
 {
     string ret;
@@ -41,7 +40,6 @@ string urlDecode(const string &src)
     return ret;
 }
 
-// Linked List Structs
 struct Course
 {
     string name;
@@ -63,7 +61,18 @@ struct Student
 
 Student *head = nullptr;
 
-// JSON Conversion
+Student *findStudent(int id)
+{
+    Student *temp = head;
+    while (temp)
+    {
+        if (temp->id == id)
+            return temp;
+        temp = temp->next;
+    }
+    return nullptr;
+}
+
 json toJson(Student *s)
 {
     json j;
@@ -78,17 +87,33 @@ json toJson(Student *s)
     }
     return j;
 }
-
-Student *findStudent(int id)
+json findStudentById(int id)
 {
-    Student *temp = head;
-    while (temp)
+    Student *s = findStudent(id);
+    if (!s)
+        return json::object({{"error", "not found"}});
+    return toJson(s);
+}
+json findStudentsByCourse(const string &courseName)
+{
+    json result = json::array();
+    Student *s = head;
+
+    while (s)
     {
-        if (temp->id == id)
-            return temp;
-        temp = temp->next;
+        Course *c = s->courseHead;
+        while (c)
+        {
+            if (c->name == courseName)
+            {
+                result.push_back(toJson(s));
+                break;
+            }
+            c = c->next;
+        }
+        s = s->next;
     }
-    return nullptr;
+    return result;
 }
 
 void addStudent(int id, const string &name)
@@ -182,7 +207,6 @@ void saveDeleted(Student *s, Course *c = nullptr)
     out.close();
 }
 
-// Remove Student (Hard Delete + Save)
 void removeStudent(int id)
 {
     Student *s = findStudent(id);
@@ -190,7 +214,6 @@ void removeStudent(int id)
         return;
 
     saveDeleted(s);
-
     if (s->prev)
         s->prev->next = s->next;
     if (s->next)
@@ -208,7 +231,6 @@ void removeStudent(int id)
     delete s;
 }
 
-// Remove Course (Hard Delete + Save)
 void removeCourse(int studentId, const string &name)
 {
     Student *s = findStudent(studentId);
@@ -218,6 +240,7 @@ void removeCourse(int studentId, const string &name)
     Course *c = s->courseHead;
     while (c && c->name != name)
         c = c->next;
+
     if (!c)
         return;
 
@@ -233,7 +256,6 @@ void removeCourse(int studentId, const string &name)
     delete c;
 }
 
-// Load JSON
 void loadJSON()
 {
     ifstream f(JSON_PATH);
@@ -263,7 +285,6 @@ void loadJSON()
     }
 }
 
-// Save JSON
 void saveJSON()
 {
     json jArray = json::array();
@@ -279,7 +300,6 @@ void saveJSON()
     f.close();
 }
 
-// Parse Query
 map<string, string> parseQuery(const string &q)
 {
     map<string, string> m;
@@ -296,7 +316,6 @@ map<string, string> parseQuery(const string &q)
     return m;
 }
 
-// MAIN
 int main()
 {
     cout << "Content-Type: application/json\n\n";
@@ -307,8 +326,19 @@ int main()
     auto params = parseQuery(q);
 
     string action = params["action"];
+    if (action == "findStudentById")
+    {
+        cout << findStudentById(stoi(params["id"])).dump();
+        return 0;
+    }
 
-    if (action == "addStudent")
+    else if (action == "findStudentsByCourse")
+    {
+        cout << findStudentsByCourse(params["course"]).dump();
+        return 0;
+    }
+
+    else if (action == "addStudent")
     {
         addStudent(stoi(params["id"]), params["name"]);
     }
@@ -350,9 +380,12 @@ int main()
     saveJSON();
 
     ifstream out(JSON_PATH);
-    string line;
-    while (getline(out, line))
-        cout << line;
+    if (out)
+    {
+        stringstream buffer;
+        buffer << out.rdbuf();
+        cout << buffer.str();
+    }
     out.close();
 
     return 0;
